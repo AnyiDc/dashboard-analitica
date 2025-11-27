@@ -1,7 +1,7 @@
 export async function guardarUsuario(data) {
     const url = "http://localhost:8080/usuarios";
 
-    const peticion = {
+    let peticion = {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -14,13 +14,14 @@ export async function guardarUsuario(data) {
 }
 
 
-export async function buscarUsuarios(url , ){
+export async function buscarUsuarios() {
 
-    let url ="http://localhost:8080/usuarios"
-    {
-    method:"Get"
-    } 
-    let respuesta = await fetch(url,peticion)
-    return await respuesta.json()
+    const url = "http://localhost:8080/usuarios";
 
+    const peticion = {
+        method: "GET"
+    }
+
+    const respuesta = await fetch(url, peticion);
+    return await respuesta.json();
 }
